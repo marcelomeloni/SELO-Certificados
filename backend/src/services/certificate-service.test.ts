@@ -58,6 +58,11 @@ describe("CertificateService", () => {
       const pdf = await service.getPdf(record.id);
       assert.ok(pdf);
       assert.equal(pdf.fileName, `selo-${record.id}-original.pdf`);
+      assert.ok(record.pdfBase64);
+      assert.deepEqual(
+        new Uint8Array(Buffer.from(record.pdfBase64, "base64")),
+        pdf.bytes,
+      );
 
       const authenticById = await service.verifyById(record.id, pdf.bytes);
       assert.equal(authenticById.authentic, true);

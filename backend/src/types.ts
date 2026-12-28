@@ -4,6 +4,7 @@ export interface CertificateRecord {
   issuedAt: string;
   transactionUrl: string;
   originalUrl: string;
+  pdfBase64?: string;
 }
 
 export interface StoredCertificate {

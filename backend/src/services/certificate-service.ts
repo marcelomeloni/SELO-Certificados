@@ -53,7 +53,10 @@ export function createCertificateService(
         transactionUrl,
       };
       store.save(entry, bytes);
-      return toRecord(entry);
+      return {
+        ...toRecord(entry),
+        pdfBase64: Buffer.from(bytes).toString("base64"),
+      };
     },
 
     async findById(rawId: string): Promise<CertificateRecord | null> {
