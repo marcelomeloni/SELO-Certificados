@@ -1,0 +1,66 @@
+{
+  "6B73-824D": {
+    "id": "6B73-824D",
+    "name": "Marcelo Meloni",
+    "issuedAt": "2026-12-28T03:42:16.232Z",
+    "pdfHash": "3e82e788f9f66e3785d29d847aed33827003c94548de827b5947fe421e32c906",
+    "pdfFileName": "selo-6B73-824D-original.pdf",
+    "transactionUrl": ""
+  },
+  "5D7F-1090": {
+    "id": "5D7F-1090",
+    "name": "Teste Sepolia",
+    "issuedAt": "2026-12-28T16:26:27.094Z",
+    "pdfHash": "c3247dd466164dbf270354832b542c6bdf80fa6cf74da46d13b2f54dcc7837c3",
+    "pdfFileName": "selo-5D7F-1090-original.pdf",
+    "transactionUrl": "https://sepolia.etherscan.io/tx/0xfdad7edd70f1c21ba5ec44808108b5de9d26a5fc430de14db2981708485e7a72"
+  },
+  "2537-8417": {
+    "id": "2537-8417",
+    "name": "Conexao Frontend",
+    "issuedAt": "2026-12-28T16:31:09.732Z",
+    "pdfHash": "55629e87449dc8f1a642b1676344c5a4c984ecae47ade925b4f6897b37b2465c",
+    "pdfFileName": "selo-2537-8417-original.pdf",
+    "transactionUrl": ""
+  },
+  "1B39-8398": {
+    "id": "1B39-8398",
+    "name": "Marcelo",
+    "issuedAt": "2026-12-28T16:31:15.122Z",
+    "pdfHash": "a395e2059410f9652579dbe61fe9d744eccf81680b5f846cb7b2f6b0012665b2",
+    "pdfFileName": "selo-1B39-8398-original.pdf",
+    "transactionUrl": ""
+  },
+  "43C9-E1C4": {
+    "id": "43C9-E1C4",
+    "name": "Conexao Frontend Final",
+    "issuedAt": "2026-12-28T16:33:00.352Z",
+    "pdfHash": "1abf7ec512deade29af70fe9e4fef3ac252fac46870029e990cd15a6e1475a27",
+    "pdfFileName": "selo-43C9-E1C4-original.pdf",
+    "transactionUrl": "https://sepolia.etherscan.io/tx/0xb5268d297196bfa40984267d4676f5279796d4b661b9d458761a7934b819f122"
+  },
+  "3EBC-C1F0": {
+    "id": "3EBC-C1F0",
+    "name": "kwedo",
+    "issuedAt": "2026-12-28T16:39:19.329Z",
+    "pdfHash": "63b2b2287457f91acbef05f242f59b24bedd62bc619a90ada3b13d9e3b64aff0",
+    "pdfFileName": "selo-3EBC-C1F0-original.pdf",
+    "transactionUrl": "https://sepolia.etherscan.io/tx/0x3dba9032d561deb286d32a7790a0e8f5a87b3f1539984790412c305f60aa9bbb"
+  },
+  "CCB9-D6A4": {
+    "id": "CCB9-D6A4",
+    "name": "dsad",
+    "issuedAt": "2026-12-28T16:44:33.549Z",
+    "pdfHash": "8eff21c43957e56a67a914b55cd103e0b8d40c7767fd15e7d93148a2d1679490",
+    "pdfFileName": "selo-CCB9-D6A4-original.pdf",
+    "transactionUrl": "https://sepolia.etherscan.io/tx/0x7805c63c386354fff3e9f2dec1fe749c09b0c8bbcbbf76fae2f742546503bc82"
+  },
+  "AABF-02A0": {
+    "id": "AABF-02A0",
+    "name": "dsdsaa",
+    "issuedAt": "2026-12-28T16:54:27.229Z",
+    "pdfHash": "4a8ffde6ce69e0a1d3213e790df02bb9ff4170e167cf7dd303d53bb85d537a85",
+    "pdfFileName": "selo-AABF-02A0-original.pdf",
+    "transactionUrl": "https://sepolia.etherscan.io/tx/0x5cce4b31910007e3f7b3aee9b74753b63ceb85a0c7b0902d3b811c7430b51031"
+  }
+}

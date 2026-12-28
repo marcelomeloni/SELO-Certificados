@@ -1,0 +1,58 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
+const DEFAULT_PORT = 4000;
+const DEFAULT_DATA_DIR = "data";
+const SERVERLESS_DATA_DIR = path.resolve("/", "tmp", "data");
+const DEFAULT_FRONTEND_ORIGIN = "http://localhost:3000";
+const DEFAULT_EXPLORER_TX_BASE_URL = "https://sepolia.etherscan.io/tx/";
+const WINDOWS_EDGE_PATHS = [
+    "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe",
+];
+export function loadConfig(env = process.env) {
+    return {
+        port: readPort(env.PORT),
+        frontendOrigin: (env.FRONTEND_ORIGIN ?? DEFAULT_FRONTEND_ORIGIN).replace(/\/$/, ""),
+        browserExecutablePath: resolveBrowserPath(env.BROWSER_EXECUTABLE_PATH),
+        dataDir: resolveDataDir(env),
+        rpcUrl: nonEmpty(env.RPC_URL),
+        registryAddress: readHexAddress(env.REGISTRY_ADDRESS),
+        issuerPrivateKey: readHexPrivateKey(env.ISSUER_PRIVATE_KEY),
+        explorerTxBaseUrl: env.EXPLORER_TX_BASE_URL ?? DEFAULT_EXPLORER_TX_BASE_URL,
+    };
+}
+function resolveDataDir(env) {
+    const configured = nonEmpty(env.DATA_DIR);
+    if (configured) {
+        return path.resolve(configured);
+    }
+    // Vercel: filesystem read-only, só /tmp é gravável (e efêmero).
+    return env.VERCEL ? SERVERLESS_DATA_DIR : path.resolve(DEFAULT_DATA_DIR);
+}
+function readPort(value) {
+    const parsed = Number(value ?? DEFAULT_PORT);
+    return Number.isInteger(parsed) && parsed > 0 ? parsed : DEFAULT_PORT;
+}
+function nonEmpty(value) {
+    const trimmed = value?.trim();
+    return trimmed ? trimmed : null;
+}
+function resolveBrowserPath(configured) {
+    const explicitPath = nonEmpty(configured);
+    if (explicitPath) {
+        return explicitPath;
+    }
+    return WINDOWS_EDGE_PATHS.find((candidate) => existsSync(candidate)) ?? null;
+}
+function readHexAddress(value) {
+    const trimmed = nonEmpty(value);
+    return trimmed && /^0x[0-9a-fA-F]{40}$/.test(trimmed)
+        ? trimmed
+        : null;
+}
+function readHexPrivateKey(value) {
+    const trimmed = nonEmpty(value);
+    return trimmed && /^0x[0-9a-fA-F]{64}$/.test(trimmed)
+        ? trimmed
+        : null;
+}

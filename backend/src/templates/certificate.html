@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>SELO — Certificado {{ID}}</title>
+    <style>
+      {{FONT_FACES}}
+
+      :root {
+        --fundo: #F8FAFC;
+        --cartao: #FFFFFF;
+        --texto: #0F172A;
+        --texto-suave: #475569;
+        --borda: #E2E8F0;
+        --destaque: #4F46E5;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        width: 210mm;
+        height: 297mm;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--fundo);
+        color: var(--texto);
+        font-family: "DM Sans", sans-serif;
+        line-height: 1.5;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .certificate {
+        box-sizing: border-box;
+        width: 400px;
+        background: var(--cartao);
+        border: 1px solid var(--destaque);
+        border-radius: 8px;
+        padding: 5px;
+      }
+
+      .certificate-inner {
+        border: 1px solid rgba(79, 70, 229, 0.25);
+        padding: 20px;
+      }
+
+      .header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .brand svg {
+        width: 24px;
+        height: 24px;
+        color: var(--destaque);
+      }
+
+      .wordmark {
+        font-family: "Instrument Serif", serif;
+        font-size: 26px;
+        line-height: 1;
+        color: var(--texto);
+      }
+
+      .testnet {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10px;
+        font-weight: 400;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--destaque);
+      }
+
+      .certificate-body {
+        margin-top: 24px;
+        border-top: 1px solid var(--borda);
+        padding-top: 20px;
+      }
+
+      .label {
+        margin: 0;
+        font-size: 11px;
+        color: var(--texto-suave);
+      }
+
+      .name {
+        margin: 6px 0 0;
+        font-family: "Instrument Serif", serif;
+        font-size: 30px;
+        line-height: 1.25;
+        color: var(--texto);
+        overflow-wrap: break-word;
+      }
+
+      .certificate-footer {
+        margin-top: 24px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        border-top: 1px solid var(--borda);
+        padding-top: 16px;
+      }
+
+      .id {
+        margin: 2px 0 0;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        font-weight: 400;
+        color: var(--texto);
+      }
+
+      .verification {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 6px;
+      }
+
+      .qr {
+        width: 56px;
+        height: 56px;
+        flex-shrink: 0;
+      }
+
+      .qr svg {
+        display: block;
+        width: 56px;
+        height: 56px;
+      }
+
+      .verify-link {
+        font-size: 9px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        color: var(--destaque);
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="certificate">
+      <div class="certificate-inner">
+        <div class="header">
+          <div class="brand">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.25" />
+              <circle cx="12" cy="12" r="6" />
+              <path d="M12 8.5 13.7 12 12 15.5 10.3 12 12 8.5Z" fill="currentColor" stroke="none" />
+            </svg>
+            <span class="wordmark">SELO</span>
+          </div>
+          <span class="testnet">Testnet</span>
+        </div>
+
+        <div class="certificate-body">
+          <p class="label">Certificado de demonstração</p>
+          <p class="name">{{NAME}}</p>
+        </div>
+
+        <div class="certificate-footer">
+          <div>
+            <p class="label">Registro</p>
+            <p class="id">{{ID}}</p>
+          </div>
+          <div class="verification">
+            <div class="qr">{{QR_SVG}}</div>
+            <a class="verify-link" href="{{VERIFY_URL}}">Verificar no site ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
