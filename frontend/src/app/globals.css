@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+:root {
+  --fundo: #f8fafc;
+  --cartao: #ffffff;
+  --texto: #0f172a;
+  --texto-suave: #475569;
+  --borda: #e2e8f0;
+  --destaque: #4f46e5;
+  --destaque-hover: #4338ca;
+  --sucesso: #15803d;
+  --erro: #b91c1c;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@theme inline {
+  --color-fundo: var(--fundo);
+  --color-cartao: var(--cartao);
+  --color-texto: var(--texto);
+  --color-texto-suave: var(--texto-suave);
+  --color-borda: var(--borda);
+  --color-destaque: var(--destaque);
+  --color-destaque-hover: var(--destaque-hover);
+  --color-sucesso: var(--sucesso);
+  --color-erro: var(--erro);
+  --font-sans: var(--font-dm-sans);
+  --font-serif: var(--font-instrument-serif);
+  --font-mono: var(--font-ibm-plex-mono);
+}
+
+body {
+  background-color: var(--fundo);
+  color: var(--texto);
+  font-family: var(--font-dm-sans), sans-serif;
+}
+
+::selection {
+  background-color: #e0e7ff;
+  color: var(--texto);
+}
+
+:focus-visible {
+  outline: 2px solid var(--destaque);
+  outline-offset: 2px;
+}
+
+.verification-backdrop {
+  transition: opacity 240ms var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+  }
+}
+
+.verification-dialog {
+  transition:
+    opacity 240ms var(--ease-out),
+    transform 240ms var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+.verification-backdrop[data-closing],
+.verification-dialog[data-closing] {
+  transition-duration: 180ms;
+  opacity: 0;
+}
+
+.verification-dialog[data-closing] {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
