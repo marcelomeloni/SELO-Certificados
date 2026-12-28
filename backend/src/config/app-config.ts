@@ -37,11 +37,13 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
 
 function resolveDataDir(env: NodeJS.ProcessEnv): string {
   const configured = nonEmpty(env.DATA_DIR);
-  if (configured) {
-    return path.resolve(configured);
+  if (env.VERCEL) {
+    // Vercel: /var/task é somente leitura; ignora caminhos relativos como DATA_DIR=data.
+    return configured && path.isAbsolute(configured)
+      ? configured
+      : SERVERLESS_DATA_DIR;
   }
-  // Vercel: filesystem read-only, só /tmp é gravável (e efêmero).
-  return env.VERCEL ? SERVERLESS_DATA_DIR : path.resolve(DEFAULT_DATA_DIR);
+  return path.resolve(configured ?? DEFAULT_DATA_DIR);
 }
 
 function readPort(value: string | undefined): number {
