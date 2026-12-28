@@ -18,6 +18,7 @@ interface CertificatePayload {
   issuedAt: string;
   transactionUrl: string;
   originalUrl: string;
+  pdfBase64?: string;
 }
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "");
@@ -101,13 +102,9 @@ class HttpCertificateApi implements CertificateApi {
   }
 
   async download(record: CertificateRecord): Promise<void> {
-    const path = record.originalUrl;
-    const url = /^https?:\/\//.test(path) ? path : `${this.baseUrl}${path}`;
-    const response = await fetch(url);
-    if (!response.ok) {
-      throw new Error("Não foi possível baixar o PDF.");
-    }
-    const blob = await response.blob();
+    const blob = record.pdfBase64
+      ? new Blob([decodeBase64(record.pdfBase64)], { type: "application/pdf" })
+      : await this.fetchPdfBlob(record.originalUrl);
     const objectUrl = URL.createObjectURL(blob);
     const anchor = document.createElement("a");
     anchor.href = objectUrl;
@@ -117,9 +114,27 @@ class HttpCertificateApi implements CertificateApi {
     anchor.remove();
     setTimeout(() => URL.revokeObjectURL(objectUrl), REVOKE_DELAY_MS);
   }
+
+  private async fetchPdfBlob(path: string): Promise<Blob> {
+    const url = /^https?:\/\//.test(path) ? path : `${this.baseUrl}${path}`;
+    const response = await fetch(url);
+    if (!response.ok) {
+      throw new Error("Não foi possível baixar o PDF.");
+    }
+    return response.blob();
+  }
 }
 
 const REVOKE_DELAY_MS = 1000;
+
+function decodeBase64(base64: string): Uint8Array<ArrayBuffer> {
+  const binary = atob(base64);
+  const bytes = new Uint8Array(new ArrayBuffer(binary.length));
+  for (let index = 0; index < binary.length; index += 1) {
+    bytes[index] = binary.charCodeAt(index);
+  }
+  return bytes;
+}
 
 function toRecord(payload: CertificatePayload): CertificateRecord {
   return { ...payload, demo: false };

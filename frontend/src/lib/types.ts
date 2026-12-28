@@ -5,6 +5,7 @@ export interface CertificateRecord {
   transactionUrl: string;
   originalUrl: string;
   demo: boolean;
+  pdfBase64?: string;
 }
 
 export interface VerificationOutcome {
